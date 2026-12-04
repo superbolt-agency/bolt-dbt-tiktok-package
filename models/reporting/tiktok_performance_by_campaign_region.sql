@@ -23,7 +23,11 @@ WITH
         {{ dimension }},
         {%-  endfor %}
         {% for measure in measures -%}
+        {%- if date_granularity != 'day' and tiktok_is_ratio(measure) %}
+        CAST(NULL AS float) as "{{ measure }}"
+        {%- else %}
         COALESCE(SUM("{{ measure }}"),0) as "{{ measure }}"
+        {%- endif %}
         {%- if not loop.last %},{%- endif %}
         {% endfor %}
     FROM {{ ref('tiktok_campaigns_insights_region') }}
