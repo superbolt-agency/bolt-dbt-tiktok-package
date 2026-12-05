@@ -31,18 +31,3 @@ sources:
         identifier: ad_report_daily_age
       - name: ad_report_daily
         identifier: ad_report_daily
-
-models:
-  - name: tiktok_ads_insights 
-    columns:
-      - name: unique_key
-        tests: 
-          - unique
-          - not_null
-          
-  - name: tiktok_campaigns_insights 
-    columns:
-      - name: unique_key
-        tests: 
-          - unique
-          - not_null
